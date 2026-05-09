@@ -1,0 +1,252 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+@layer base {
+  :root {
+    --background: 30 50% 98%;
+    --foreground: 25 30% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 25 30% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 25 30% 12%;
+
+    --primary: 24 80% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 30 90% 65%;
+
+    --secondary: 30 40% 95%;
+    --secondary-foreground: 25 30% 20%;
+
+    --muted: 30 20% 94%;
+    --muted-foreground: 25 15% 50%;
+
+    --accent: 160 50% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 25% 90%;
+    --input: 30 25% 88%;
+    --ring: 24 80% 55%;
+
+    --radius: 0.75rem;
+
+    --warm: 15 70% 50%;
+    --warm-foreground: 0 0% 100%;
+
+    --peach: 20 90% 92%;
+    --peach-foreground: 20 60% 30%;
+
+    --lavender: 260 50% 94%;
+    --lavender-foreground: 260 40% 35%;
+
+    --mint: 160 40% 92%;
+    --mint-foreground: 160 40% 28%;
+
+    --sky: 210 60% 93%;
+    --sky-foreground: 210 50% 30%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(24 80% 55%) 0%, hsl(30 90% 65%) 100%);
+    --gradient-hero: linear-gradient(160deg, hsl(30 50% 98%) 0%, hsl(20 90% 95%) 40%, hsl(260 50% 96%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(30 30% 98%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(160 50% 45%) 0%, hsl(170 55% 50%) 100%);
+
+    --shadow-soft: 0 4px 20px -4px hsl(24 80% 55% / 0.12);
+    --shadow-card: 0 2px 16px -2px hsl(25 30% 12% / 0.06);
+    --shadow-elevated: 0 8px 32px -8px hsl(25 30% 12% / 0.1);
+    --shadow-glow: 0 0 30px hsl(24 80% 55% / 0.2);
+
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Nunito', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    background: var(--gradient-primary);
+    color: hsl(var(--primary-foreground));
+    border-radius: var(--radius);
+    padding: 0.625rem 1.5rem;
+    font-weight: 700;
+    font-family: 'Nunito', sans-serif;
+    transition: var(--transition-smooth);
+    box-shadow: var(--shadow-soft);
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: hsl(var(--primary));
+    border: 2px solid hsl(var(--primary));
+    border-radius: var(--radius);
+    padding: 0.5rem 1.5rem;
+    font-weight: 700;
+    font-family: 'Nunito', sans-serif;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+  }
+
+  .btn-outline:hover {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  .card-elevated {
+    background: var(--gradient-card);
+    border-radius: calc(var(--radius) + 4px);
+    box-shadow: var(--shadow-card);
+    transition: var(--transition-smooth);
+  }
+
+  .card-elevated:hover {
+    box-shadow: var(--shadow-elevated);
+    transform: translateY(-2px);
+  }
+
+  .badge-peach {
+    background-color: hsl(var(--peach));
+    color: hsl(var(--peach-foreground));
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .badge-mint {
+    background-color: hsl(var(--mint));
+    color: hsl(var(--mint-foreground));
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .badge-lavender {
+    background-color: hsl(var(--lavender));
+    color: hsl(var(--lavender-foreground));
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .badge-sky {
+    background-color: hsl(var(--sky));
+    color: hsl(var(--sky-foreground));
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .input-styled {
+    width: 100%;
+    padding: 0.625rem 1rem;
+    border: 2px solid hsl(var(--border));
+    border-radius: var(--radius);
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+  }
+
+  .input-styled:focus {
+    outline: none;
+    border-color: hsl(var(--primary));
+    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.15);
+  }
+
+  .input-styled::placeholder {
+    color: hsl(var(--muted-foreground));
+    font-weight: 500;
+  }
+}
+
+/* Wallet button override */
+.wallet-adapter-button-trigger {
+  background: var(--gradient-primary) !important;
+  color: hsl(var(--primary-foreground)) !important;
+  border-radius: var(--radius) !important;
+  font-family: 'Nunito', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 0.875rem !important;
+  padding: 0.5rem 1.25rem !important;
+  height: auto !important;
+  line-height: 1.5 !important;
+  box-shadow: var(--shadow-soft) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.wallet-adapter-button-trigger:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: var(--shadow-glow) !important;
+}
+
+.wallet-adapter-button-trigger i,
+.wallet-adapter-button-trigger .wallet-adapter-button-start-icon {
+  margin-right: 0.5rem !important;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes paw-print {
+  0% { opacity: 0; transform: scale(0.5) rotate(-20deg); }
+  50% { opacity: 1; transform: scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: scale(0.5) rotate(20deg); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
